@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商价格采集与对比系统</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f0f2f5; color: #333; }
+.header { background: linear-gradient(90deg, #2196F3, #21CBF3); color: #fff; padding: 40px 20px; text-align: center; }
+.header h1 { margin: 0; font-size: 2rem; }
+.header p { margin: 10px 0 0; opacity: 0.9; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.search-box { display: flex; gap: 10px; justify-content: center; margin: 30px 0; }
+.search-box input { padding: 12px 16px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; width: 300px; }
+.search-box button { padding: 12px 24px; font-size: 1rem; background: #2196F3; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.search-box button:hover { background: #1976D2; }
+.search-box button:disabled { background: #90caf9; cursor: not-allowed; }
+.section { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.section h2 { margin-top: 0; font-size: 1.25rem; border-left: 4px solid #2196F3; padding-left: 10px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-1 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+th, td { border: 1px solid #e0e0e0; padding: 8px; text-align: left; }
+th { background: #f5f5f5; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; }
+.badge-jd { background: #e4393c; color: #fff; }
+.badge-taobao { background: #ff5000; color: #fff; }
+.badge-pdd { background: #e02e24; color: #fff; }
+.best-row { background: #e8f5e9; }
+.chart-img { width: 100%; border: 1px solid #e0e0e0; border-radius: 6px; }
+.loading { text-align: center; padding: 40px; color: #666; }
+.error { color: #d32f2f; background: #ffebee; padding: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="header">
+<h1>电商价格采集与对比系统</h1>
+<p>支持京东、淘宝、拼多多多平台商品价格自动采集、清洗、对比与可视化</p>
+</div>
+
+<div class="container">
+<div class="search-box">
+<input type="text" id="keyword" placeholder="输入关键词，如：手机、耳机、笔记本" value="手机">
+<button id="searchBtn" onclick="runSearch()">开始采集</button>
+</div>
+
+<div id="status"></div>
+
+<div id="results" style="display:none;">
+<div class="section">
+<h2>采集概览</h2>
+<p id="summary"></p>
+</div>
+
+<div class="section">
+<h2>性价比推荐 TOP5</h2>
+<table id="bestTable">
+<thead>
+<tr><th>排名</th><th>商品名称</th><th>平台</th><th>价格</th><th>性价比得分</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="grid-2">
+<div class="section">
+<h2>价格分布</h2>
+<img id="chartDist" class="chart-img" alt="price_distribution">
+</div>
+<div class="section">
+<h2>价格趋势</h2>
+<img id="chartTrend" class="chart-img" alt="price_trend">
+</div>
+</div>
+
+<div class="grid-2">
+<div class="section">
+<h2>平台对比</h2>
+<img id="chartCompare" class="chart-img" alt="platform_comparison">
+</div>
+<div class="section">
+<h2>性价比排行</h2>
+<img id="chartValue" class="chart-img" alt="value_score">
+</div>
+</div>
+
+<div class="section">
+<h2>全部商品列表</h2>
+<table id="productTable">
+<thead>
+<tr><th>名称</th><th>平台</th><th>价格</th><th>销量</th><th>评分</th><th>性价比</th><th>链接</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script>
+function platformBadge(p) {
+  const cls = p === 'jd' ? 'badge-jd' : p === 'taobao' ? 'badge-taobao' : 'badge-pdd';
+  return `<span class="badge ${cls}">${p.toUpperCase()}</span>`;
+}
+
+async function loadExample() {
+  const status = document.getElementById('status');
+  status.innerHTML = '<div class="loading">正在加载示例数据...</div>';
+  try {
+    const res = await fetch('/api/example');
+    const data = await res.json();
+    render(data);
+    status.innerHTML = '';
+  } catch (e) {
+    status.innerHTML = '<div class="error">加载示例失败: ' + e.message + '</div>';
+  }
+}
+
+async function runSearch() {
+  const keyword = document.getElementById('keyword').value.trim();
+  if (!keyword) { alert('请输入关键词'); return; }
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+  const status = document.getElementById('status');
+  status.innerHTML = '<div class="loading">正在采集「' + keyword + '」的数据，请稍候...</div>';
+  document.getElementById('results').style.display = 'none';
+  try {
+    const res = await fetch('/api/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keyword })
+    });
+    const data = await res.json();
+    if (data.error) {
+      status.innerHTML = '<div class="error">' + data.error + '</div>';
+    } else {
+      render(data);
+      status.innerHTML = '';
+    }
+  } catch (e) {
+    status.innerHTML = '<div class="error">请求失败: ' + e.message + '</div>';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function render(data) {
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('summary').textContent = `关键词：${data.keyword}，共采集 ${data.count || data.products.length} 条商品数据`;
+
+  const bestTbody = document.querySelector('#bestTable tbody');
+  bestTbody.innerHTML = '';
+  (data.best_value || []).forEach((p, i) => {
+    const tr = document.createElement('tr');
+    tr.className = 'best-row';
+    tr.innerHTML = `<td>${i+1}</td><td>${p.name}</td><td>${platformBadge(p.platform)}</td><td>¥${p.price}</td><td>${p.value_score}</td>`;
+    bestTbody.appendChild(tr);
+  });
+
+  const tbody = document.querySelector('#productTable tbody');
+  tbody.innerHTML = '';
+  (data.products || []).forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.name}</td><td>${platformBadge(p.platform)}</td><td>¥${p.price}</td><td>${p.sales}</td><td>${p.shop_rating}</td><td>${p.raw_data && p.raw_data.value_score != null ? p.raw_data.value_score : 'N/A'}</td><td><a href="${p.url}" target="_blank">链接</a></td>`;
+    tbody.appendChild(tr);
+  });
+
+  if (data.charts) {
+    document.getElementById('chartDist').src = data.charts.price_distribution;
+    document.getElementById('chartTrend').src = data.charts.price_trend;
+    document.getElementById('chartCompare').src = data.charts.platform_comparison;
+    document.getElementById('chartValue').src = data.charts.value_score;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', loadExample);
+</script>
+</body>
+</html>

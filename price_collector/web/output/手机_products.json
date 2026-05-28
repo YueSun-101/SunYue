@@ -1,0 +1,392 @@
+[
+  {
+    "name": "手机 热销款 15",
+    "price": 1405.63,
+    "sales": 48264,
+    "shop_rating": 4.1,
+    "url": "https://example.com/pdd/14",
+    "platform": "pdd",
+    "shop_name": "PDD店铺15",
+    "image": "",
+    "raw_data": {
+      "value_score": 96.39
+    }
+  },
+  {
+    "name": "手机 2024新款 3",
+    "price": 1428.66,
+    "sales": 39226,
+    "shop_rating": 4.3,
+    "url": "https://example.com/taobao/2",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺3",
+    "image": "",
+    "raw_data": {
+      "value_score": 89.06
+    }
+  },
+  {
+    "name": "手机 Pro 4",
+    "price": 1508.0,
+    "sales": 47865,
+    "shop_rating": 4.4,
+    "url": "https://example.com/jd/3",
+    "platform": "jd",
+    "shop_name": "JD店铺4",
+    "image": "",
+    "raw_data": {
+      "value_score": 94.54
+    }
+  },
+  {
+    "name": "手机 旗舰版 9",
+    "price": 1564.67,
+    "sales": 16081,
+    "shop_rating": 4.2,
+    "url": "https://example.com/jd/8",
+    "platform": "jd",
+    "shop_name": "JD店铺9",
+    "image": "",
+    "raw_data": {
+      "value_score": 66.06
+    }
+  },
+  {
+    "name": "手机 旗舰版 6",
+    "price": 1618.0,
+    "sales": 11994,
+    "shop_rating": 4.2,
+    "url": "https://example.com/pdd/5",
+    "platform": "pdd",
+    "shop_name": "PDD店铺6",
+    "image": "",
+    "raw_data": {
+      "value_score": 61.49
+    }
+  },
+  {
+    "name": "手机 热销款 18",
+    "price": 1627.52,
+    "sales": 9718,
+    "shop_rating": 4.8,
+    "url": "https://example.com/jd/17",
+    "platform": "jd",
+    "shop_name": "JD店铺18",
+    "image": "",
+    "raw_data": {
+      "value_score": 61.8
+    }
+  },
+  {
+    "name": "手机 2024新款 7",
+    "price": 1690.36,
+    "sales": 5021,
+    "shop_rating": 4.9,
+    "url": "https://example.com/pdd/6",
+    "platform": "pdd",
+    "shop_name": "PDD店铺7",
+    "image": "",
+    "raw_data": {
+      "value_score": 57.02
+    }
+  },
+  {
+    "name": "手机 热销款 21",
+    "price": 1704.68,
+    "sales": 36382,
+    "shop_rating": 4.4,
+    "url": "https://example.com/pdd/20",
+    "platform": "pdd",
+    "shop_name": "PDD店铺21",
+    "image": "",
+    "raw_data": {
+      "value_score": 80.73
+    }
+  },
+  {
+    "name": "手机 标准版 10",
+    "price": 1748.33,
+    "sales": 16599,
+    "shop_rating": 4.8,
+    "url": "https://example.com/taobao/9",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺10",
+    "image": "",
+    "raw_data": {
+      "value_score": 65.11
+    }
+  },
+  {
+    "name": "手机 热销款 1",
+    "price": 1779.93,
+    "sales": 24721,
+    "shop_rating": 4.9,
+    "url": "https://example.com/taobao/0",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺1",
+    "image": "",
+    "raw_data": {
+      "value_score": 71.67
+    }
+  },
+  {
+    "name": "手机 旗舰版 24",
+    "price": 1827.7,
+    "sales": 34803,
+    "shop_rating": 5.0,
+    "url": "https://example.com/jd/23",
+    "platform": "jd",
+    "shop_name": "JD店铺24",
+    "image": "",
+    "raw_data": {
+      "value_score": 79.6
+    }
+  },
+  {
+    "name": "手机 热销款 12",
+    "price": 1841.6,
+    "sales": 1808,
+    "shop_rating": 4.8,
+    "url": "https://example.com/pdd/11",
+    "platform": "pdd",
+    "shop_name": "PDD店铺12",
+    "image": "",
+    "raw_data": {
+      "value_score": 51.23
+    }
+  },
+  {
+    "name": "手机 旗舰版 16",
+    "price": 1916.04,
+    "sales": 21733,
+    "shop_rating": 4.6,
+    "url": "https://example.com/jd/15",
+    "platform": "jd",
+    "shop_name": "JD店铺16",
+    "image": "",
+    "raw_data": {
+      "value_score": 65.75
+    }
+  },
+  {
+    "name": "手机 热销款 26",
+    "price": 1972.93,
+    "sales": 44370,
+    "shop_rating": 4.7,
+    "url": "https://example.com/taobao/25",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺26",
+    "image": "",
+    "raw_data": {
+      "value_score": 84.06
+    }
+  },
+  {
+    "name": "手机 旗舰版 25",
+    "price": 2146.09,
+    "sales": 31986,
+    "shop_rating": 4.8,
+    "url": "https://example.com/taobao/24",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺25",
+    "image": "",
+    "raw_data": {
+      "value_score": 71.9
+    }
+  },
+  {
+    "name": "手机 热销款 29",
+    "price": 2202.78,
+    "sales": 13523,
+    "shop_rating": 4.2,
+    "url": "https://example.com/pdd/28",
+    "platform": "pdd",
+    "shop_name": "PDD店铺29",
+    "image": "",
+    "raw_data": {
+      "value_score": 53.53
+    }
+  },
+  {
+    "name": "手机 旗舰版 2",
+    "price": 2218.42,
+    "sales": 5047,
+    "shop_rating": 4.5,
+    "url": "https://example.com/jd/1",
+    "platform": "jd",
+    "shop_name": "JD店铺2",
+    "image": "",
+    "raw_data": {
+      "value_score": 47.53
+    }
+  },
+  {
+    "name": "手机 旗舰版 14",
+    "price": 2273.15,
+    "sales": 44603,
+    "shop_rating": 4.2,
+    "url": "https://example.com/taobao/13",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺14",
+    "image": "",
+    "raw_data": {
+      "value_score": 78.49
+    }
+  },
+  {
+    "name": "手机 热销款 11",
+    "price": 2324.16,
+    "sales": 47286,
+    "shop_rating": 4.8,
+    "url": "https://example.com/taobao/10",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺11",
+    "image": "",
+    "raw_data": {
+      "value_score": 82.57
+    }
+  },
+  {
+    "name": "手机 Pro 23",
+    "price": 2333.51,
+    "sales": 16834,
+    "shop_rating": 4.7,
+    "url": "https://example.com/pdd/22",
+    "platform": "pdd",
+    "shop_name": "PDD店铺23",
+    "image": "",
+    "raw_data": {
+      "value_score": 56.84
+    }
+  },
+  {
+    "name": "手机 标准版 8",
+    "price": 2424.15,
+    "sales": 14261,
+    "shop_rating": 4.2,
+    "url": "https://example.com/jd/7",
+    "platform": "jd",
+    "shop_name": "JD店铺8",
+    "image": "",
+    "raw_data": {
+      "value_score": 51.81
+    }
+  },
+  {
+    "name": "手机 旗舰版 17",
+    "price": 2469.81,
+    "sales": 7370,
+    "shop_rating": 4.6,
+    "url": "https://example.com/taobao/16",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺17",
+    "image": "",
+    "raw_data": {
+      "value_score": 47.27
+    }
+  },
+  {
+    "name": "手机 标准版 27",
+    "price": 2500.05,
+    "sales": 46677,
+    "shop_rating": 4.3,
+    "url": "https://example.com/pdd/26",
+    "platform": "pdd",
+    "shop_name": "PDD店铺27",
+    "image": "",
+    "raw_data": {
+      "value_score": 78.36
+    }
+  },
+  {
+    "name": "手机 标准版 20",
+    "price": 2544.09,
+    "sales": 28851,
+    "shop_rating": 4.6,
+    "url": "https://example.com/pdd/19",
+    "platform": "pdd",
+    "shop_name": "PDD店铺20",
+    "image": "",
+    "raw_data": {
+      "value_score": 64.41
+    }
+  },
+  {
+    "name": "手机 2024新款 13",
+    "price": 2550.26,
+    "sales": 26853,
+    "shop_rating": 4.4,
+    "url": "https://example.com/jd/12",
+    "platform": "jd",
+    "shop_name": "JD店铺13",
+    "image": "",
+    "raw_data": {
+      "value_score": 61.9
+    }
+  },
+  {
+    "name": "手机 热销款 30",
+    "price": 2691.97,
+    "sales": 40994,
+    "shop_rating": 4.4,
+    "url": "https://example.com/taobao/29",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺30",
+    "image": "",
+    "raw_data": {
+      "value_score": 72.45
+    }
+  },
+  {
+    "name": "手机 旗舰版 22",
+    "price": 2727.2,
+    "sales": 48276,
+    "shop_rating": 4.9,
+    "url": "https://example.com/taobao/21",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺22",
+    "image": "",
+    "raw_data": {
+      "value_score": 80.22
+    }
+  },
+  {
+    "name": "手机 热销款 28",
+    "price": 2737.32,
+    "sales": 48073,
+    "shop_rating": 5.0,
+    "url": "https://example.com/taobao/27",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺28",
+    "image": "",
+    "raw_data": {
+      "value_score": 80.37
+    }
+  },
+  {
+    "name": "手机 热销款 19",
+    "price": 2744.8,
+    "sales": 41573,
+    "shop_rating": 4.9,
+    "url": "https://example.com/taobao/18",
+    "platform": "taobao",
+    "shop_name": "TAOBAO店铺19",
+    "image": "",
+    "raw_data": {
+      "value_score": 74.53
+    }
+  },
+  {
+    "name": "手机 2024新款 5",
+    "price": 2957.95,
+    "sales": 47764,
+    "shop_rating": 4.0,
+    "url": "https://example.com/jd/4",
+    "platform": "jd",
+    "shop_name": "JD店铺5",
+    "image": "",
+    "raw_data": {
+      "value_score": 74.58
+    }
+  }
+]
